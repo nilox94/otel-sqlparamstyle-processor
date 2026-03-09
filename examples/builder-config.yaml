@@ -1,0 +1,30 @@
+# Example: OpenTelemetry Collector Builder config including the sqlparamstyle processor.
+#
+# Contrib components are omitted: opentelemetry-collector-contrib uses per-component
+# tags (e.g. exporter/jaegerexporter/v0.147.0) which cause "unknown revision" when
+# OCB runs go mod tidy. Use the official otelcontribcol binary for full contrib,
+# or add replace directives with a local contrib clone to re-enable specific components.
+
+dist:
+  name: custom-otelcol
+  description: Custom OpenTelemetry Collector distribution with sqlparamstyle processor
+  output_path: ./dist
+  module: github.com/yourusername/custom-otelcol
+  version: 1.0.0
+  otelcol_version: 0.147.0
+
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/otlpexporter v0.147.0
+  - gomod: go.opentelemetry.io/collector/exporter/otlphttpexporter v0.147.0
+
+receivers:
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.147.0
+
+processors:
+  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.147.0
+  - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.147.0
+  # sqlparamstyle: PEP 249 paramstyle normalization for trace attribute_keys (e.g. db.statement)
+  - gomod: github.com/nilox94/otel-sqlparamstyle-processor v0.0.0
+    path: .
+    name: sqlparamstyleprocessor
+

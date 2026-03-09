@@ -1,0 +1,29 @@
+# Example: sqlparamstyle processor (PEP 249 paramstyle normalization)
+# See https://peps.python.org/pep-0249/#paramstyle
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  sqlparamstyle:
+    attribute_keys:
+      - db.statement
+    normalize_in_clause: true
+
+  batch:
+    timeout: 10s
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [sqlparamstyle, batch]
+      exporters: [debug]
+
