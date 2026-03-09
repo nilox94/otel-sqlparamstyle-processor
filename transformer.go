@@ -37,12 +37,6 @@ func NewParamStyleTransformer(normalizeInClause bool) *ParamStyleTransformer {
 	}
 }
 
-// NewDjangoSQLTransformer is an alias for NewParamStyleTransformer (PEP 249 format/pyformat).
-// Deprecated: use NewParamStyleTransformer for PEP 249–compliant handling of all paramstyles.
-func NewDjangoSQLTransformer(normalizeInClause bool) *ParamStyleTransformer {
-	return NewParamStyleTransformer(normalizeInClause)
-}
-
 // TransformParamPlaceholders converts all PEP 249 placeholder styles to ? for parsing.
 // Protects :: (e.g. PostgreSQL cast) from being treated as named/numeric.
 func (t *ParamStyleTransformer) TransformParamPlaceholders(sql string) string {
@@ -53,12 +47,6 @@ func (t *ParamStyleTransformer) TransformParamPlaceholders(sql string) string {
 	s = t.numericNamedRe.ReplaceAllLiteralString(s, "?")
 	s = strings.ReplaceAll(s, doubleColonSentinel, "::")
 	return s
-}
-
-// TransformDjangoPlaceholders is an alias for TransformParamPlaceholders.
-// Deprecated: use TransformParamPlaceholders.
-func (t *ParamStyleTransformer) TransformDjangoPlaceholders(sql string) string {
-	return t.TransformParamPlaceholders(sql)
 }
 
 // Normalize parses the SQL, optionally shrinks IN (...), and returns normalized SQL.
