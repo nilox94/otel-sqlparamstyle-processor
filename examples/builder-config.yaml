@@ -24,7 +24,7 @@ processors:
   - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.147.0
   - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.147.0
   # sqlparamstyle: PEP 249 paramstyle normalization for trace attribute_keys (e.g. db.statement)
-  - gomod: github.com/nilox94/otel-sqlparamstyle-processor v0.0.0
+  - gomod: github.com/nilox94/otel-sqlparamstyle-processor v0.1.0
     path: .
     name: sqlparamstyleprocessor
 
